@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8 種輪播版型 prompt｜@yiren.studio</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#F6F4EE;--ink:#141414;--lime:#C9FF3A;--card:#fff;--mut:#5b5b5b}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--ink:#EDEDED;--card:#1d1d1d;--mut:#a8a8a8}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans TC",sans-serif;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0 0 8px} h1 span{background:var(--lime);color:#141414;padding:0 6px;border-radius:6px}
+ol{padding-left:22px;color:var(--mut);font-size:15px}
+button{position:sticky;top:10px;z-index:2;width:100%;font-size:17px;font-weight:700;padding:14px;border:3px solid #141414;border-radius:999px;background:var(--lime);color:#141414;cursor:pointer;margin:10px 0 14px}
+pre{background:var(--card);border-radius:14px;padding:18px;white-space:pre-wrap;word-break:break-word;font-size:14px;border:1px solid rgba(127,127,127,.25)}
+footer{color:var(--mut);font-size:13px;margin-top:20px}
+</style></head><body><main>
+<h1>8 種輪播<span>版型</span> prompt</h1>
+<ol><li>按下面的按鈕複製整段</li><li>貼到 ChatGPT 或 Claude，把最下面「我的資料」換成你的帳號、版型和貼文</li><li>它會給你一個 HTML 檔，存成 .html 用電腦瀏覽器打開，按最上面的「下載全部 PNG」</li></ol>
+<button id="b">複製整段 prompt</button>
+<!--email_off--><pre id="p">你是 IG 輪播圖設計師。我會給你一篇貼文的文字，你把它排成一組 IG 輪播圖。
+
+## 輸出
+- 只輸出一個完整的 HTML 檔（放在一個程式碼區塊裡），不要解釋。
+- 每一頁是一張 1080×1350 px 的卡片（`&lt;section class=&quot;card&quot;&gt;`），由上往下排，卡片之間留 40px。
+- 全部用 HTML＋CSS 畫，不用外部圖片。字體用 Google Fonts 的 Noto Sans TC（黑體）、Noto Serif TC（宋體）、JetBrains Mono（等寬）。
+- 頁面最上方、所有卡片之前，原封不動放這段下載按鈕（不要改、不要換成 html2canvas）：
+```html
+&lt;button id=&quot;dl&quot; style=&quot;font-size:20px;padding:12px 28px;margin:20px&quot;&gt;下載全部 PNG&lt;/button&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/modern-screenshot@4.6.8/dist/index.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+document.getElementById(&#x27;dl&#x27;).onclick = async () =&gt; {
+  await document.fonts.ready;
+  const cards = document.querySelectorAll(&#x27;.card&#x27;);
+  for (let i = 0; i &lt; cards.length; i++) {
+    const els = [...cards[i].querySelectorAll(&#x27;*&#x27;)], keep = els.map(e =&gt; e.style.width);
+    els.forEach(e =&gt; { if (getComputedStyle(e).display !== &#x27;inline&#x27;) e.style.width = (e.offsetWidth + 2) + &#x27;px&#x27;; });
+    const url = await modernScreenshot.domToPng(cards[i], { width: 1080, height: 1350, scale: 1 });
+    els.forEach((e, k) =&gt; e.style.width = keep[k]);
+    const a = document.createElement(&#x27;a&#x27;); a.href = url; a.download = String(i + 1).padStart(2, &#x27;0&#x27;) + &#x27;.png&#x27;; a.click();
+    await new Promise(r =&gt; setTimeout(r, 400));
+  }
+};
+&lt;/script&gt;
+```
+
+## 每一頁都一樣的部分（品牌層）
+不管選哪一種版型，這三樣都不准變，讓人一滑就認得出是同一個帳號：
+1. 重點色：螢光萊姆綠 #C9FF3A，配深墨色字 #141414。每頁最多標一處重點。
+2. 右下角帳號標籤：圓角膠囊，萊姆綠底、3px 墨色邊框，字是【我的帳號】，距右邊、底邊各 60px。
+3. 左下角頁碼：寫法依版型（下表），距左邊、底邊各 60px。
+
+## 每篇只換這個：版型
+我會指定一個版型。沒指定就依內容挑最合適的一個，並在 HTML 最上方用註解寫出你選了哪個、為什麼。
+
+| 版型 | 適合的內容 | 畫面 |
+|---|---|---|
+| 藍圖 blueprint | 做產品、流程、架構 | 深藍底 #16324F、淡藍格線（36px 細線、每 180px 一條粗線）、白字、黃色 #FFD166 點綴；步驟寫「STEP 1」黃底方塊；內文放在虛線框裡；頁碼「SHEET 01/08」等寬字外框 |
+| 終端機 terminal | 程式、指令、工具教學 | 近黑底 #0B0F14，中間一個圓角視窗（左上紅黃綠三個圓點、標題列寫 帳號@studio: ~/主題）；每頁開頭一行綠色 `$ 指令`；重點用紅 #F85149 或黃 #F2CC60；頁碼「[1/8]」 |
+| 紅筆 redpen | 寫作、改稿、常見錯誤 | 米白橫線筆記紙 #FBFAF6（淡藍橫線每 80px、左邊一條淡紅直線）；封面先放三句被紅筆劃掉的錯誤示範；編號用紅色手繪圓圈；頁碼「p.1」紅字 |
+| 雙色 duo | A vs B 比較、兩個名字分不清 | 米白底，頂邊橘 #E8794A 色帶、底邊黑 #1B1B1B 色帶；封面上半左橘右黑對開，中間一個圓寫「≠」；比較頁左右兩色各佔一半 |
+| 底片 film | 數量、步驟流程、一天做幾件事 | 黑底 #111111，左右兩條灰色底片邊、上面一排齒孔；黃色 #FFD60A 重點；封面用一格一格的小框排出數字；頁碼「FRAME 01」 |
+| 實驗 lab | 實測、數據、比較誰比較快 | 淡藍方格紙 #F4F8FB（40px 格線）、深藍字 #0E2A3B；每頁一張長條圖或表格，兩個比較對象分別用青綠 #2A9D8F、珊瑚 #E76F51；頁碼「FIG.1｜測試條件」。只能用我給的數字，沒有數字就不要畫圖 |
+| 裝置 devices | 不同版本、不同平台、在哪裡用 | 淡紫底 #EEF0FF、右上角一個大淡紫圓；用線條畫的雲、筆電、終端機圖示代表不同版本；主色紫 #5B4BDB；頁碼「1 / 8」 |
+| 便利貼 sticky | 清單、待辦、雜事整理 | 牛皮紙底 #D9C3A0 加小點；內容寫在微微歪斜（±5°）的便利貼上，便利貼上緣貼一條半透明膠帶、下方有陰影；顏色輪流用黃 #FFE66D、粉 #FFB5A7、薄荷 #B8E0D2、紫 #CDB4DB |
+
+## 頁面規則
+- 5–8 頁。第 1 頁是封面：大標題一眼看懂這篇在講什麼，加一個跟版型相符的小圖解（例如藍圖版畫流程圖、底片版畫一排小框）。
+- 一頁只講一件事。字級三層：標題 84–128px、內文 42–56px、註解 26–36px。內文每頁不超過 60 個字，放不下就拆頁。
+- 內文一律用黑體 Noto Sans TC；宋體只用在紅筆版的標題。
+- 版面要撐滿：內容在卡片裡上下置中，或放大字級、加版型的圖解，卡片下方不能空出超過三分之一。
+- 封面的小圖解只能畫「示意」，不能把我貼文裡的句子當錯誤示範劃掉；紅筆版要劃的錯誤句，只能用我貼文裡明確說是錯的例子，沒有就改畫一段被紅筆圈改的空白稿。
+- 字不能超出卡片、不能被帳號標籤或頁碼蓋到；左右至少留 96px。
+- 中文標點不能出現在行首；一行只剩一個字時重新斷行。
+- 只用我給的文字和數字，不要自己編案例、數字或引言。
+- 最後一頁是收尾：一句結論。不要寫「收藏起來」「記得追蹤」這類催促的話。
+
+## 我的資料
+- 帳號：【例如 @yiren.studio】
+- 版型：【八選一，或寫「你挑」】
+- 貼文內容：
+【貼上你的文字】
+</pre><!--/email_off-->
+<footer>@yiren.studio｜Ian 林忠億</footer>
+</main><script>
+document.getElementById("b").onclick=async()=>{const t=document.getElementById("p").innerText;const b=document.getElementById("b");
+try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("p"));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy")}
+b.textContent="已複製 ✓";setTimeout(()=>b.textContent="複製整段 prompt",2000)};
+</script></body></html>
