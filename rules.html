@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>規則檔新手包｜@yiren.studio</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#F6F4EE;--ink:#141414;--lime:#C9FF3A;--card:#fff;--mut:#5b5b5b;--line:rgba(127,127,127,.25)}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--ink:#EDEDED;--card:#1d1d1d;--mut:#a8a8a8}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans TC",sans-serif;line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0 0 6px} h1 span{background:var(--lime);color:#141414;padding:0 6px;border-radius:6px}
+h2{font-size:19px;margin:32px 0 8px}
+.lead{color:var(--mut);margin:0 0 8px}
+.step{display:inline-block;background:#141414;color:var(--lime);border-radius:999px;padding:0 10px;font-size:14px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:12px;overflow:hidden}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0 4px;font-size:13px;word-break:break-all}
+pre{background:var(--card);border-radius:12px;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:13.5px;border:1px solid var(--line);margin:8px 0}
+.copy{font-size:14px;font-weight:700;padding:6px 14px;border:2px solid #141414;border-radius:999px;background:var(--lime);color:#141414;cursor:pointer}
+.tip{background:var(--card);border-left:4px solid var(--lime);padding:10px 14px;border-radius:8px;font-size:15px}
+footer{color:var(--mut);font-size:14px;margin-top:36px}
+a{color:inherit}
+</style></head><body><main>
+<h1>規則檔<span>新手包</span></h1>
+<p class="lead">AI agent 越用越笨，常常是規則檔裡的舊規則跟新規則在打架。這份教你：先備份、再清空、用到哪條再找回哪條。</p>
+
+<h2><span class="step">1</span>找到你的規則檔</h2>
+<table>
+<tr><th>你用的工具</th><th>規則檔在哪</th></tr>
+<tr><td>Claude Code</td><td>全域：<code>~/.claude/CLAUDE.md</code><br>單一專案：專案資料夾裡的 <code>CLAUDE.md</code></td></tr>
+<tr><td>Codex CLI</td><td>全域：<code>~/.codex/AGENTS.md</code><br>單一專案：專案資料夾裡的 <code>AGENTS.md</code></td></tr>
+<tr><td>Cursor</td><td>專案資料夾裡的 <code>.cursor/rules/</code>（舊版是 <code>.cursorrules</code>）</td></tr>
+<tr><td>ChatGPT</td><td>不是檔案：設定 → 個人化 → 自訂指令、記憶</td></tr>
+</table>
+<p>不會找也沒關係，直接用第 2 步那段話叫 AI 幫你做。</p>
+
+<h2><span class="step">2</span>最省事：叫 AI 幫你備份＋清空</h2>
+<p>把下面這段貼給你的 Claude Code 或 Codex：</p>
+<button class="copy" data-for="p1">複製這段</button>
+<pre id="p1">幫我整理規則檔，照這個順序做，每一步做完跟我說：
+1. 找出你會讀到的所有規則檔（全域和這個專案的），列給我看。
+2. 用 git 幫它們做一份備份：資料夾還不是 git 就先 git init，然後 commit，再打一個標籤叫 before-clean。
+3. 確認備份成功後，把規則檔清空（留空檔案就好，不要刪掉檔案）。
+4. 告訴我以後要怎麼找回某一條規則、怎麼整份還原。</pre>
+
+<h2><span class="step">3</span>想自己來：四行指令</h2>
+<p>以 Claude Code 的全域規則檔為例（Mac／Linux 終端機）：</p>
+<pre>cd ~/.claude
+git init                       # 已經是 git 就跳過
+git add CLAUDE.md && git commit -m "清空前備份"
+git tag before-clean           # 幫這份備份取名字
+: > CLAUDE.md                  # 清空檔案內容</pre>
+<p>沒有 git、或用 ChatGPT：把整份規則複製到記事本存起來，檔名寫上日期，效果一樣。</p>
+
+<h2><span class="step">4</span>用起來不順，再把那一條找回來</h2>
+<p>照常用幾天。同一個問題出現第二次，才去備份裡把那條規則找回來：</p>
+<pre>cd ~/.claude
+git show before-clean:CLAUDE.md | grep "關鍵字"   # 在備份裡找那條規則</pre>
+<p>找到後，只把那一條貼回 <code>CLAUDE.md</code>。也可以直接跟 AI 說：「從 before-clean 標籤的備份裡，把關於○○的規則找回來」。</p>
+<p>後悔了想整份還原：</p>
+<pre>git checkout before-clean -- CLAUDE.md</pre>
+
+<div class="tip">我的做法：不是真的全丟掉，是先存檔再清空。半年後模型變強了，很多舊規則它本來就會，留著反而互相打架、也多花 token。</div>
+
+<footer>做到哪一步卡住，直接在 LINE 傳訊息問我。<br>— Ian｜億人片場 @yiren.studio</footer>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{
+  const t=document.getElementById(b.dataset.for).innerText;
+  try{await navigator.clipboard.writeText(t);b.textContent='已複製 ✓'}catch(e){b.textContent='請長按文字自己複製'}
+  setTimeout(()=>b.textContent='複製這段',2000)})
+</script>
+</body></html>
