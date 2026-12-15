@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 剪片 skill 實測表｜億人片場 @yiren.studio</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#F6F4EE;--ink:#141414;--lime:#C9FF3A;--card:#fff;--mut:#5b5b5b;--line:rgba(127,127,127,.25);--bad:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--ink:#EDEDED;--card:#1d1d1d;--mut:#a8a8a8;--bad:#ff7a6b}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans TC",sans-serif;line-height:1.65}
+main{max-width:680px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0 0 6px} h1 span{background:var(--lime);color:#141414;padding:0 6px;border-radius:6px}
+p.lead{color:var(--mut);margin:0 0 14px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px;color:var(--mut);margin-bottom:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+.item h2{font-size:18px;margin:0 0 4px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.score{font-weight:800;font-size:15px;background:var(--lime);color:#141414;border:2px solid #141414;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.score.low{background:transparent;color:var(--ink);border-color:var(--line)}
+.item dl{margin:6px 0 0;display:grid;grid-template-columns:4.5em 1fr;gap:2px 10px;font-size:15px}
+.item dt{color:var(--mut)} .item dd{margin:0}
+.warn{color:var(--bad)}
+footer{color:var(--mut);font-size:14px;margin-top:30px}
+</style></head><body><main>
+<h1>AI 剪片 skill<span>實測表</span></h1>
+<p class="lead">拿短影片做生意、想用 AI 省時間的人看的。每一項都是我自己在電腦上跑過的，不是看介紹寫的。最後更新 2026-12-15。</p>
+<div class="rule"><b>推薦分怎麼給</b>：同一題「用」跟「不用」各做一次比較。<br>5＝明顯比較好、可以直接用｜3–4＝有幫助，但要自己再檢查｜1–2＝跟不裝差不多，或有限制不適合商用。<br>分數是我的判斷；樣本少（多半一題一次），新測完會更新。</div>
+
+<div class="item"><h2>短劇製作 skill（自己寫的）<span class="score">4／5</span></h2><dl>
+<dt>測什麼</dt><dd>同一個故事：一段話直接丟給 AI，對照「先拆分鏡、做角色和場景圖、逐鏡生成、照參考片的剪法剪」</dd>
+<dt>結果</dt><dd>不用 skill：兩題都只出一支 10 秒片，故事沒講完。用 skill：兩題都做出完整短劇，聲音檢查（對照 61 支熱門 AI 短劇）從 92%／86% 到 100%／100%</dd>
+<dt>注意</dt><dd>這是我自己寫的，有球員兼裁判的問題；成片還沒拿觀眾數據驗證，所以不給 5</dd></dl></div>
+
+<div class="item"><h2>依劇情自動配音效（自己寫的）<span class="score">3／5</span></h2><dl>
+<dt>測什麼</dt><dd>同一支貓咪短片：舊版只看「刀口有沒有聲音」配，新版先讀劇情再挑</dd>
+<dt>結果</dt><dd>舊版配到翻書、紙張聲，跟畫面對不上；新版 9 個音效都對得上劇情。一支約 4 分鐘</dd>
+<dt>注意</dt><dd>還沒經過真人耳朵驗收；有 2 個音效是 CC BY 授權，發片要寫出處</dd></dl></div>
+
+<div class="item"><h2>Muse 裝 OpenAI 官方 skill<span class="score low">1／5</span></h2><dl>
+<dt>測什麼</dt><dd>imagegen、skill-creator、define-goal、hatch-pet 四個；同一題再叫 Muse「不准用技能」做一次</dd>
+<dt>結果</dt><dd>做分鏡：裝跟不裝都約 100 秒，品質一樣。imagegen 其實就是叫它內建的生圖。hatch-pet 只做出 4／9</dd>
+<dt>結論</dt><dd>等於裝了一份它本來就會的說明書，做短影片不用特地裝</dd></dl></div>
+
+<div class="item"><h2>MMAudio（看畫面自動生音效）<span class="score low">2／5</span></h2><dl>
+<dt>測什麼</dt><dd>同一支貓咪短片逐鏡生音效</dd>
+<dt>結果</dt><dd>10 秒一鏡約 1 分鐘。群貓那鏡生出很明確的貓叫；但有兩鏡聽起來像爆炸</dd>
+<dt>注意</dt><dd class="warn">模型授權 CC-BY-NC：不能商用。拿來幫店家、客戶做片不要用</dd></dl></div>
+
+<div class="item"><h2>Openverse（免費音效搜尋）<span class="score low">2／5</span></h2><dl>
+<dt>測什麼</dt><dd>搜「nail clipper（指甲剪）」配剪指甲的鏡頭</dd>
+<dt>結果</dt><dd>3 筆裡有 2 筆是人念單字的錄音，不是音效</dd>
+<dt>注意</dt><dd>抓下來要先聽過；部分是 CC BY，要附出處</dd></dl></div>
+
+<div class="item"><h2>「刀口有沒有聲音」自動檢查<span class="score low">2／5</span></h2><dl>
+<dt>測什麼</dt><dd>用聲音分析工具檢查剪接點有沒有音效，比 5 個版本</dd>
+<dt>結果</dt><dd>完全沒加音效的版本也拿到 50%（配樂的拍子剛好落在刀口）</dd>
+<dt>結論</dt><dd>只能告訴你「有沒有出聲」，聲音配不配畫面還是要自己聽</dd></dl></div>
+
+<footer>想要我幫你測哪個 skill，或想直接請人代做短影片，在 LINE 傳訊息給我。<br>— Ian｜億人片場 @yiren.studio</footer>
+</main></body></html>
