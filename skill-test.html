@@ -18,8 +18,13 @@ p.lead{color:var(--mut);margin:0 0 14px}
 footer{color:var(--mut);font-size:14px;margin-top:30px}
 </style></head><body><main>
 <h1>AI 剪片 skill<span>實測表</span></h1>
-<p class="lead">拿短影片做生意、想用 AI 省時間的人看的。每一項都是我自己在電腦上跑過的，不是看介紹寫的。最後更新 2026-12-16。</p>
+<p class="lead">拿短影片做生意、想用 AI 省時間的人看的。每一項都是我自己在電腦上跑過的，不是看介紹寫的。最後更新 2026-12-17。</p>
 <div class="rule"><b>推薦分怎麼給</b>：同一題「用」跟「不用」各做一次比較。<br>5＝明顯比較好、可以直接用｜3–4＝有幫助，但要自己再檢查｜1–2＝跟不裝差不多，或有限制不適合商用。<br>分數是我的判斷；樣本少（多半一題一次），新測完會更新。</div>
+
+<div class="item"><h2>ffmpeg-skill（橫的口播剪成 Reels）<span class="score low">2／5</span></h2><dl>
+<dt>測什麼</dt><dd>同一支 30 秒橫式口播＋字幕檔，一句話叫 Codex「轉直式人不能被切掉、剪掉停頓、字幕燒進去要對得上、音量調好」，裝 skill 跟不裝各做一次</dd>
+<dt>結果</dt><dd>兩邊都一次做完，字幕跟聲音都對得上。裝的 119 秒、28,851 token，不裝 54 秒、13,947 token；裝的那支字幕壓在人物腿上，不裝的放在人物下方</dd>
+<dt>注意</dt><dd>MIT 授權可商用、純本機不用付費；裝的輸出單聲道，左右喇叭一起播會比要求大 3 dB，它自己的檢查沒抓到。只測一題，批次處理沒測</dd></dl></div>
 
 <div class="item"><h2>gpt-code-video（星鑄片場，寫程式做 3D 影片）<span class="score low">2／5</span></h2><dl>
 <dt>測什麼</dt><dd>同一句話「10 秒 3D 相機廣告，暗棚、慢推到鏡頭、最後出標題」，裝 skill 跟不裝各叫 Codex 全自動做一次</dd>
