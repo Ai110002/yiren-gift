@@ -18,8 +18,13 @@ p.lead{color:var(--mut);margin:0 0 14px}
 footer{color:var(--mut);font-size:14px;margin-top:30px}
 </style></head><body><main>
 <h1>AI 剪片 skill<span>實測表</span></h1>
-<p class="lead">拿短影片做生意、想用 AI 省時間的人看的。每一項都是我自己在電腦上跑過的，不是看介紹寫的。最後更新 2026-12-22。</p>
+<p class="lead">拿短影片做生意、想用 AI 省時間的人看的。每一項都是我自己在電腦上跑過的，不是看介紹寫的。最後更新 2026-12-24。</p>
 <div class="rule"><b>推薦分怎麼給</b>：同一題「用」跟「不用」各做一次比較。<br>5＝明顯比較好、可以直接用｜3–4＝有幫助，但要自己再檢查｜1–2＝跟不裝差不多，或有限制不適合商用。<br>分數是我的判斷；樣本少（多半一題一次），新測完會更新。</div>
+
+<div class="item"><h2>shouzhuo-sfx（短片自動配音效）<span class="score low">2／5</span></h2><dl>
+<dt>測什麼</dt><dd>一支 10 秒、沒聲音的美甲店活動短片（自己做的虛構店家），叫 Codex「配上音效，要對得上畫面動作」，裝 skill 跟不裝各做一次</dd>
+<dt>結果</dt><dd>兩邊 13 個動作都對到聲音。裝的 53 秒、15,523 token，不裝 47 秒、13,241 token。濾掉低音模擬手機時，裝的那版店名滑入聲少了 22 dB，不裝的沒有變小</dd>
+<dt>注意</dt><dd>MIT 授權可商用、本機免費。手機是用濾波模擬，沒拿真手機放；好不好聽沒量。兩版整片音量都偏小。只測一題</dd></dl></div>
 
 <div class="item"><h2>dbs-script-flow（口播稿哪裡會被滑掉）<span class="score">3／5</span></h2><dl>
 <dt>測什麼</dt><dd>一篇自己編的美甲店口播稿，先埋 6 個毛病，叫 Codex「看觀眾會在哪裡滑掉，並直接改好」，裝 skill 跟不裝各做一次</dd>
