@@ -18,8 +18,13 @@ p.lead{color:var(--mut);margin:0 0 14px}
 footer{color:var(--mut);font-size:14px;margin-top:30px}
 </style></head><body><main>
 <h1>AI 剪片 skill<span>實測表</span></h1>
-<p class="lead">拿短影片做生意、想用 AI 省時間的人看的。每一項都是我自己在電腦上跑過的，不是看介紹寫的。最後更新 2026-12-27。</p>
+<p class="lead">拿短影片做生意、想用 AI 省時間的人看的。每一項都是我自己在電腦上跑過的，不是看介紹寫的。最後更新 2026-12-28。</p>
 <div class="rule"><b>推薦分怎麼給</b>：同一題「用」跟「不用」各做一次比較。<br>5＝明顯比較好、可以直接用｜3–4＝有幫助，但要自己再檢查｜1–2＝跟不裝差不多，或有限制不適合商用。<br>分數是我的判斷；樣本少（多半一題一次），新測完會更新。</div>
+
+<div class="item"><h2>video-pacing-audit（發片前節奏檢查）<span class="score">3／5</span></h2><dl>
+<dt>測什麼</dt><dd>一支 23 秒的虛構美甲店短片，埋 3 個毛病（開頭 5 秒不動、價目卡 6 秒不動、音量小），叫 Codex「檢查哪裡會讓人滑掉並直接改好」，裝 skill 跟不裝各做一次</dd>
+<dt>結果</dt><dd>兩邊都抓到 3／3。成片音量裝的 -14.4、不裝 -20.4 LUFS（越接近 0 越大聲）；裝的沒偵測到定格，不裝的價目停 3 秒、片尾停 2.5 秒。裝的 134 秒、27,864 token，不裝 89 秒、18,972 token</dd>
+<dt>注意</dt><dd>MIT 授權可商用、本機免費。合格線是作者自己訂的，不是平台規則；裝的那版價目卡每 1.5 秒換底色，像是為了過關。只量畫面和聲音，沒驗證觀看留存。只測一題</dd></dl></div>
 
 <div class="item"><h2>motion-broll（口播插動畫圖卡）<span class="score low">2／5</span></h2><dl>
 <dt>測什麼</dt><dd>一支 30 秒口播（虛構人像＋合成語音）加字幕，叫 Codex「照講的話插上繁體中文動畫圖卡」，裝 skill 跟不裝各做一次</dd>
