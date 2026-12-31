@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>頭像跳出來跳舞 指令｜@yiren.studio</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#F6F4EE;--ink:#141414;--lime:#C9FF3A;--card:#fff;--mut:#5b5b5b}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--ink:#EDEDED;--card:#1d1d1d;--mut:#a8a8a8}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans TC",sans-serif;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0 0 8px} h1 span{background:var(--lime);color:#141414;padding:0 6px;border-radius:6px}
+ol{padding-left:22px;color:var(--mut);font-size:15px}
+button{position:sticky;top:10px;z-index:2;width:100%;font-size:17px;font-weight:700;padding:14px;border:3px solid #141414;border-radius:999px;background:var(--lime);color:#141414;cursor:pointer;margin:10px 0 14px}
+pre{background:var(--card);border-radius:14px;padding:18px;white-space:pre-wrap;word-break:break-word;font-size:14px;border:1px solid rgba(127,127,127,.25)}
+footer{color:var(--mut);font-size:13px;margin-top:20px}
+</style></head><body><main>
+<h1>頭像跳出來<span>跳舞</span> 指令</h1>
+<ol><li>準備三個檔案，檔名照這樣取：<br>ref.mp4：那支影片的前 11 秒<br>ig.png：自己的 IG 主頁截圖，下面的作品也要截到<br>avatar.jpg：頭像原圖</li><li>按下面的按鈕複製指令，把【】裡的兩個地方改成自己的</li><li>三個檔案和指令一起丟給 Muse，大約 5 分鐘</li><li>自己從頭看一遍，不對的地方全部列出來，叫它一次改完</li></ol><p>別人的照片不要拿來做。</p>
+<button id="b">複製整段指令</button>
+<!--email_off--><pre id="p">ref.mp4 是參考影片，只學它的節奏和步驟；ig.png 是我的 IG 主頁截圖；avatar.jpg 是我的頭像。請做一支流程一樣的 1080x1920 直式影片。
+
+人物：照 avatar.jpg 裡的角色，畫成【真人質感／Q 版卡通，二選一】，衣服固定是【寫你要的衣服】。先畫一張全身圖，之後每個動作都拿這張當參考。每個動作都要是同一個人、同一套衣服，不能變成別的東西。去背要乾淨，外圍加一圈細白邊。
+
+步驟：
+(1) 主頁靜止半秒，人物抓著圓框從頭像爬出來，跳到畫面中間，圓框只剩背景。
+(2) 放克音樂開始，跟著拍子跳舞 12 拍，每拍換一個動作，下面的作品縮圖也跟著拍子跳。
+(3) 跳到「追蹤」按鈕上一拳捶下去，音樂停，按鈕壓扁再變成「追蹤中」，粉絲數加 1。
+(4) 指著按鈕比讚，再縮小鑽回圓框，不要用淡出。
+
+主頁：用程式重畫成手機版介面，帳號、名稱、簡介、表情符號和數字都照截圖，字要清楚完整。作品縮圖用截圖裡的，不要裁掉字、不要重複、不要留下浮動圖示。頭像要看得到完整的頭。兩顆按鈕一律畫成「追蹤」和「發送訊息」，就算截圖上是別的字。
+
+聲音：整支響度約 -14 LUFS，跳、落地、捶、按鈕變化都要有音效。
+
+不要剪 ref.mp4 的畫面。不用問我問題，現在就做。輸出前逐個動作檢查臉像不像、手腳有沒有壞，壞的重畫，最後給我影片檔。</pre><!--/email_off-->
+<footer>@yiren.studio｜Ian 林忠億</footer>
+</main><script>
+document.getElementById("b").onclick=async()=>{const t=document.getElementById("p").innerText;const b=document.getElementById("b");
+try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("p"));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy")}
+b.textContent="已複製 ✓";setTimeout(()=>b.textContent="複製整段指令",2000)};
+</script></body></html>
